@@ -1,0 +1,15 @@
+/* client/src/index.css */
+/* All *box-sizing, margin, padding* moved to App.css for central control */
+
+body {
+    /* Font family is now 'Poppins' in App.css */
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Background color is now in App.css */
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+        monospace;
+}

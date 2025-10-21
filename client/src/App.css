@@ -1,0 +1,393 @@
+/* client/src/App.css */
+
+/* --- 1. Global Styles and Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --color-primary: #6c63ff; /* Purple/Blue */
+    --color-secondary: #00bcd4; /* Cyan */
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-dark: #212529;
+    --color-light: #f8f9fa;
+    --color-background: #f4f7f6;
+    --transition-speed: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background);
+    line-height: 1.6;
+    color: var(--color-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 1.5rem;
+    margin-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+h1 {
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: 1.5rem;
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 0.5rem;
+}
+
+.lead-text {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.card-shadow {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    background: white;
+    padding: 1.5rem;
+    transition: all var(--transition-speed);
+}
+
+.card-shadow:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 2. Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animated-entry {
+    animation: fadeIn 0.6s var(--transition-speed);
+}
+.animated-fade-in {
+    animation: fadeIn 0.8s var(--transition-speed);
+}
+
+/* --- 3. Buttons and Forms --- */
+button, .btn-primary, .btn-secondary, .btn-success {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 50px; /* Pill shape for modern look */
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+    margin: 0.5rem 0.25rem;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+}
+.btn-primary:hover {
+    background: #5a54d1;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--color-secondary);
+    color: white;
+}
+.btn-secondary:hover {
+    background: #00a0b6;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: white;
+}
+.btn-success:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border-color var(--transition-speed);
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.25);
+}
+
+/* --- 4. Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar h1 a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-light);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar a {
+    color: var(--color-light);
+    padding: 0.6rem 1rem;
+    margin: 0 0.25rem;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.navbar a:hover {
+    background-color: #3e444a;
+    color: var(--color-secondary);
+}
+
+/* --- 5. Auth Forms (Login/Register) --- */
+.auth-form {
+    max-width: 450px;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.auth-form h1 {
+    color: var(--color-primary);
+}
+
+.auth-form .lead {
+    margin-bottom: 2rem;
+    color: #777;
+}
+
+.auth-form button {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* --- 6. Landing Page (Upload) --- */
+.landing-page h1 {
+    text-align: center;
+}
+
+.upload-options {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.upload-form {
+    padding: 2rem;
+    border: 2px dashed #ccc;
+    background: white;
+}
+
+.file-selected-info {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding: 10px;
+    background: var(--color-light);
+    border-radius: 5px;
+}
+
+/* --- 7. Inventory List --- */
+.inventory-list {
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: 15px;
+}
+
+.inventory-table th, .inventory-table td {
+    padding: 12px;
+    text-align: left;
+    background: #fff;
+}
+
+.inventory-table th {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.inventory-table th:first-child { border-radius: 8px 0 0 8px; }
+.inventory-table th:last-child { border-radius: 0 8px 8px 0; }
+
+.inventory-row {
+    border: 1px solid #eee;
+    transition: transform var(--transition-speed);
+}
+.inventory-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+}
+
+.inventory-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.color-tag {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+    border: 1px solid #ccc;
+}
+
+.delete-btn {
+    background: var(--color-danger);
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    line-height: 40px;
+    text-align: center;
+    font-size: 1.2rem;
+    transition: background var(--transition-speed);
+}
+
+.delete-btn:hover {
+    background: #c82333;
+    transform: rotate(10deg) scale(1.1);
+}
+
+.empty-inventory-message {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    color: #777;
+}
+
+/* --- 8. Suggestions Page --- */
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.suggestion-card {
+    padding: 25px;
+    text-align: center;
+    transition: transform var(--transition-speed);
+}
+
+.suggestion-card:hover {
+    transform: translateY(-5px);
+}
+
+.priority-1 { border: 3px solid gold; background: #fffde7; }
+.priority-2 { border: 3px solid silver; background: #f0f4f7; }
+.priority-3 { border: 3px solid #cd7f32; background: #f7f2ed; }
+
+.suggestion-card h3 {
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.outfit-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.item-container {
+    flex: 1;
+    padding: 10px;
+    background: var(--color-light);
+    border-radius: 8px;
+}
+
+.item-container h4 {
+    margin-bottom: 5px;
+}
+
+.item-color {
+    display: block;
+    font-style: italic;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.suggestion-image {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+}
+
+.wear-button {
+    width: 80%;
+    margin-top: 1.5rem;
+    background: var(--color-primary);
+    color: white;
+}
+
+.wear-button.worn {
+    background: var(--color-success);
+    cursor: default;
+    opacity: 0.8;
+}
+
+.note {
+    font-size: 0.85em;
+    color: #777;
+    margin-top: 15px;
+}
+
+/* Other UI Enhancements */
+.loading-message, .error-message {
+    text-align: center;
+    margin-top: 4rem;
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.error-message {
+    color: var(--color-danger);
+}
